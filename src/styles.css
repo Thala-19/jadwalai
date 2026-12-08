@@ -257,14 +257,14 @@ textarea {
 /* ---------- Shell ---------- */
 
 .shell {
-  display: grid;
-  grid-template-columns: 264px minmax(0, 1fr) 470px;
+  display: flex;
   flex: 1;
   min-height: 0;
 }
 
 .sidebar {
   display: flex;
+  flex: 0 0 264px;
   flex-direction: column;
   padding: 12px 14px 18px;
   background: var(--card);
@@ -370,6 +370,7 @@ textarea {
 /* ---------- Main ---------- */
 
 .main {
+  flex: 1 1 0;
   min-width: 0;
   padding: 18px 20px 20px;
   overflow-y: auto;
@@ -678,6 +679,7 @@ textarea {
 /* ---------- AI aside ---------- */
 
 .aside {
+  flex: 0 0 470px;
   min-width: 0;
   padding: 18px 20px 18px 0;
   overflow: hidden;
@@ -944,9 +946,13 @@ textarea {
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 1400px) {
-  .shell {
-    grid-template-columns: 236px minmax(0, 1fr) 420px;
+@media (max-width: 1440px) {
+  .sidebar {
+    flex-basis: 236px;
+  }
+
+  .aside {
+    flex-basis: 420px;
   }
 
   .brand {
@@ -957,13 +963,17 @@ textarea {
   .brand-crumbs svg:first-of-type {
     display: none;
   }
+
+  .semester-chip {
+    display: none;
+  }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .topbar {
     height: auto;
     flex-wrap: wrap;
-    padding: 14px 18px;
+    padding: 14px 20px;
   }
 
   .topbar-search {
@@ -973,27 +983,41 @@ textarea {
     flex: 1 0 100%;
   }
 
+  .brand-crumbs {
+    display: none;
+  }
+
   .topbar-right {
     gap: 10px;
   }
 
-  .semester-chip {
-    display: none;
-  }
-
   .shell {
-    grid-template-columns: 220px minmax(0, 1fr);
+    flex-wrap: wrap;
+    align-content: flex-start;
     overflow-y: auto;
   }
 
+  .sidebar {
+    flex-basis: 244px;
+  }
+
+  .main {
+    flex: 1 1 0;
+    overflow: visible;
+  }
+
   .aside {
-    grid-column: 2;
+    flex: 1 0 100%;
     padding: 0 20px 20px;
     overflow: visible;
   }
 
   .ai-card {
     height: auto;
+  }
+
+  .chat {
+    overflow: visible;
   }
 }
 
@@ -1025,10 +1049,12 @@ textarea {
   .shell {
     display: flex;
     flex-direction: column;
+    flex-wrap: nowrap;
     overflow: visible;
   }
 
   .sidebar {
+    flex: 0 0 auto;
     flex-direction: row;
     gap: 8px;
     padding: 10px 14px;
