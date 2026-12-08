@@ -5,7 +5,6 @@ import {
   CalendarIcon,
   ChatIcon,
   CheckIcon,
-  ChevronDown,
   ChevronRight,
   ClockIcon,
   DotIcon,
@@ -55,15 +54,6 @@ function Sidebar() {
           )
         })}
       </nav>
-
-      <div className="team-card">
-        <p className="team-card-label">Proyek Tim:</p>
-        <button className="team-card-row">
-          <span className="team-card-name">Web App Kelompok 3</span>
-          <ChevronDown size={16} />
-        </button>
-        <p className="team-card-meta">Ketua Tim · 4 Anggota</p>
-      </div>
     </aside>
   )
 }
@@ -107,18 +97,6 @@ function Topbar() {
           <BellIcon size={20} />
           <span className="bell-dot" />
         </button>
-
-        <div className="profile">
-          <img
-            className="avatar"
-            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&q=80"
-            alt="Brandon"
-          />
-          <div className="profile-text">
-            <div className="profile-name">Brandon</div>
-            <div className="profile-role">(Ketua Tim)</div>
-          </div>
-        </div>
       </div>
     </header>
   )
